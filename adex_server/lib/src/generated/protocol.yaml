@@ -1,0 +1,25 @@
+adexService:
+  - processVideoFromUrl:
+  - processVideo:
+  - getProcessingStatus:
+  - getProcessingStatusByProcessingId:
+  - getAllAdexModels:
+emailIdp:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+jwtRefresh:
+  - refreshAccessToken:
+greeting:
+  - hello:
+upload:
+  - getUploadDescription:
+  - verifyUpload:
+  - storeFile:
+  - getPublicUrl:
+  - listFiles:
+  - deleteFile:
