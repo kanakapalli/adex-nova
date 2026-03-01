@@ -52,9 +52,9 @@ The system doesn't need any single frame to be perfect — it reconstructs compl
 └─────────────┘     └──────────────────┘     └─────────┬─────────┘
                                                         │
 ┌─────────────┐     ┌──────────────────┐     ┌──────────▼─────────┐
-│  Structured  │     │  Gemini extracts │     │  RAG identifies    │
-│  JSON data   │<────│  text from best  │<────│  best frames per   │
-│  returned    │     │  frames          │     │  category          │
+│  Structured  │     │  Nova 2 Lite OCR │     │  RAG identifies    │
+│  JSON data   │<────│  extracts text   │<────│  best frames per   │
+│  returned    │     │  from best frames│     │  category          │
 └─────────────┘     └──────────────────┘     └────────────────────┘
 ```
 
@@ -64,7 +64,7 @@ The system doesn't need any single frame to be perfect — it reconstructs compl
 
 2. **Frame extraction** — The server uses FFmpeg to extract frames at 2 frames per second, capturing the start and middle of each second.
 
-3. **Embedding generation** — Each frame is sent to Google Vertex AI (`multimodalembedding@001`) to generate 1408-dimensional vector embeddings, stored in PostgreSQL with pgvector.
+3. **Embedding generation** — Each frame is sent to Amazon Nova 2 Multimodal Embeddings (`amazon.nova-2-multimodal-embeddings-v1:0`) via AWS Bedrock to generate 1024-dimensional vector embeddings, stored in PostgreSQL with pgvector.
 
 4. **Frame classification** — Using timeline heuristics and RAG, the system identifies frame types:
    - **Product front** (brand, name, claims)
@@ -73,7 +73,7 @@ The system doesn't need any single frame to be perfect — it reconstructs compl
    - **Product back** (additional info)
    - **Barcode**
 
-5. **Text extraction** — Google Gemini analyzes the best frames for each category and extracts structured text, handling distortions that would break traditional OCR.
+5. **Text extraction** — Amazon Nova 2 Lite analyzes the best frames for each category and extracts structured text via multimodal OCR, handling distortions that would break traditional OCR.
 
 6. **Result delivery** — The app displays extracted frames organized by type, structured JSON data (nutrition facts, ingredients, allergens), and the original video with timeline markers.
 
@@ -103,8 +103,8 @@ The system doesn't need any single frame to be perfect — it reconstructs compl
 | Database | PostgreSQL with pgvector extension |
 | Cache | Redis |
 | File storage | AWS S3 |
-| AI embeddings | Google Vertex AI (multimodal, 1408D) |
-| Text extraction | Google Gemini 2.5 Flash |
+| AI embeddings | Amazon Nova 2 Multimodal Embeddings via AWS Bedrock (1024D) |
+| Text extraction | Amazon Nova 2 Lite via AWS Bedrock |
 | Video processing | FFmpeg (OS-level via Dart Process API) |
 | Authentication | JWT with Serverpod Auth IDP |
 

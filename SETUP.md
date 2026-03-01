@@ -52,7 +52,7 @@ development:
 The server requires credentials for the following services. These are configured in `adex_server/config/passwords.yaml` and referenced by the server code:
 
 - **AWS S3** — For video and frame file storage
-- **Google Cloud (Vertex AI / Gemini)** — For embeddings and text extraction
+- **AWS Bedrock (us-east-1)** — For Nova 2 Multimodal Embeddings and Nova 2 Lite text extraction
 - **Gmail SMTP** — For email verification (optional in development — verification codes are logged to console)
 
 ### 3. Flutter server URL
